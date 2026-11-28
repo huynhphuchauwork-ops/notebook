@@ -44,7 +44,6 @@
       padding: 0;
     }
 
-    /* Khóa kích thước SVG toàn cục để tránh icon bị phóng đại */
     svg {
       width: 16px;
       height: 16px;
@@ -72,7 +71,6 @@
       overflow: hidden;
     }
 
-    /* Sidebar trái */
     .sidebar {
       width: 295px;
       min-width: 295px;
@@ -123,7 +121,6 @@
       flex-shrink: 0;
     }
 
-    /* Trạng thái kết nối Supabase */
     .db-status-pill {
       display: flex;
       align-items: center;
@@ -160,7 +157,6 @@
       background: #ef4444;
     }
 
-    /* Chuyển đổi Profile Cá nhân / Khách */
     .profile-switcher {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -198,7 +194,6 @@
       color: #fbbf24;
     }
 
-    /* Tìm kiếm & Tạo trang */
     .sidebar-actions {
       display: flex;
       gap: 8px;
@@ -257,7 +252,6 @@
       opacity: 0.9;
     }
 
-    /* Danh sách trang */
     .page-list {
       flex: 1;
       overflow-y: auto;
@@ -345,7 +339,6 @@
       background: rgba(248, 113, 113, 0.12);
     }
 
-    /* Sidebar Footer */
     .sidebar-footer {
       padding: 12px 14px;
       border-top: 1px solid var(--border-subtle);
@@ -405,7 +398,6 @@
       display: flex;
     }
 
-    /* Khu vực chính bên phải */
     .main-area {
       flex: 1;
       display: flex;
@@ -415,7 +407,6 @@
       background: var(--bg-app);
     }
 
-    /* Thanh công cụ định dạng */
     .toolbar {
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border-subtle);
@@ -481,6 +472,18 @@
       border-color: rgba(56, 189, 248, 0.35);
     }
 
+    .btn-flashcard-mode {
+      background: rgba(62, 207, 142, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(62, 207, 142, 0.35);
+      font-weight: 600;
+    }
+
+    .btn-flashcard-mode:hover {
+      background: rgba(62, 207, 142, 0.24);
+      color: #a7f3d0;
+    }
+
     .tool-select {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -540,7 +543,6 @@
     .wavy-sample-pink { text-decoration: underline wavy #f472b6 1.8px; text-underline-offset: 3px; }
     .wavy-sample-green { text-decoration: underline wavy #34d399 1.8px; text-underline-offset: 3px; }
 
-    /* Thanh điều khiển giãn cách dòng */
     .spacing-bar {
       background: rgba(15, 23, 42, 0.85);
       border-bottom: 1px solid var(--border-subtle);
@@ -604,7 +606,6 @@
       font-size: 11.5px;
     }
 
-    /* Vùng cuộn trang sổ tay */
     .workspace-scroll {
       flex: 1;
       overflow-y: auto;
@@ -680,7 +681,6 @@
       user-select: none;
     }
 
-    /* Vùng soạn thảo nội dung */
     .notebook-editor {
       min-height: 440px;
       font-family: var(--editor-font);
@@ -717,7 +717,6 @@
       padding-bottom: 4px;
     }
 
-    /* Các định dạng học tiếng Anh trong Editor */
     .hl-yellow {
       background: rgba(250, 204, 21, 0.26);
       color: #fef08a;
@@ -770,7 +769,6 @@
       text-decoration-skip-ink: none;
     }
 
-    /* Từ/Cụm từ có gán nghĩa tiếng Việt */
     .vocab-term {
       border-bottom: 1.5px dotted #38bdf8;
       background: rgba(56, 189, 248, 0.12);
@@ -800,7 +798,6 @@
       line-height: 1;
     }
 
-    /* Thẻ nổi giải nghĩa khi nhấn vào từ */
     .meaning-popover {
       position: fixed;
       z-index: 60;
@@ -874,7 +871,6 @@
       padding-top: 8px;
     }
 
-    /* Modal chung */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -903,6 +899,12 @@
       overflow-y: auto;
     }
 
+    .modal-card.flashcard-modal-card {
+      max-width: 580px;
+      background: #0f172a;
+      border-color: rgba(62, 207, 142, 0.35);
+    }
+
     .modal-title {
       font-size: 16.5px;
       font-weight: 700;
@@ -911,6 +913,239 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fc-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .fc-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+    }
+
+    .fc-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 11.5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .fc-pill.mastered {
+      color: #6ee7b7;
+      border-color: rgba(62, 207, 142, 0.35);
+      background: rgba(62, 207, 142, 0.1);
+    }
+
+    .fc-pill.review {
+      color: #fcd34d;
+      border-color: rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    .fc-filter-row {
+      display: flex;
+      gap: 5px;
+    }
+
+    .fc-filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .fc-filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .fc-stage {
+      perspective: 1100px;
+      margin-bottom: 14px;
+    }
+
+    .fc-card {
+      position: relative;
+      min-height: 240px;
+      transform-style: preserve-3d;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: relative;
+      min-height: 240px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: linear-gradient(160deg, #1e293b 0%, #131c31 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .fc-face-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #132338 0%, #162033 100%);
+      border-color: rgba(62, 207, 142, 0.4);
+    }
+
+    .fc-face-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .fc-word-main {
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .fc-word-en {
+      font-size: 28px;
+      font-weight: 700;
+      color: #38bdf8;
+      font-family: var(--editor-font);
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .fc-pos {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.14);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .fc-meaning-vi {
+      font-size: 20px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 10px;
+    }
+
+    .fc-context-box {
+      font-size: 13px;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 0 7px 7px 0;
+      margin-bottom: 8px;
+    }
+
+    .fc-note-box {
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .fc-hint-footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .fc-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .fc-rate-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.14s;
+    }
+
+    .fc-rate-btn.again {
+      background: rgba(248, 113, 113, 0.12);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .fc-rate-btn.again:hover {
+      background: rgba(248, 113, 113, 0.22);
+    }
+
+    .fc-rate-btn.flip {
+      background: var(--bg-card);
+      color: #e2e8f0;
+    }
+
+    .fc-rate-btn.flip:hover {
+      background: var(--bg-hover);
+    }
+
+    .fc-rate-btn.know {
+      background: rgba(62, 207, 142, 0.14);
+      color: #6ee7b7;
+      border-color: rgba(62, 207, 142, 0.35);
+    }
+
+    .fc-rate-btn.know:hover {
+      background: rgba(62, 207, 142, 0.25);
+    }
+
+    .fc-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fc-empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
     }
 
     .form-group {
@@ -978,7 +1213,6 @@
       opacity: 0.92;
     }
 
-    /* Toast thông báo */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -1026,9 +1260,11 @@
       .notebook-sheet::before {
         left: 10px;
       }
+      .fc-actions-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    /* Xuất PDF sạch sẽ */
     @media print {
       @page {
         size: A4;
@@ -1146,7 +1382,6 @@
 </head>
 <body class="print-with-meanings print-keep-line-height">
   <div class="app-shell">
-    <!-- Sidebar quản lý trang -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <div class="brand-row">
@@ -1159,13 +1394,11 @@
           </button>
         </div>
 
-        <!-- Trạng thái Supabase Database -->
         <div class="db-status-pill" id="btnOpenSupabaseModal" title="Cấu hình kết nối Supabase Database">
           <span><span class="db-dot" id="dbStatusDot"></span><span id="dbStatusLabel">Chưa kết nối Supabase</span></span>
           <span style="color:var(--supabase-green); font-weight:600;">Cài đặt</span>
         </div>
 
-        <!-- Tách biệt dữ liệu Cá nhân & Khách -->
         <div class="profile-switcher" title="Tách biệt hoàn toàn dữ liệu cá nhân và khách trong Supabase">
           <button class="profile-btn active" id="btnProfilePersonal" data-profile="personal">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -1221,14 +1454,12 @@
       </div>
     </aside>
 
-    <!-- Khu vực làm việc chính -->
     <main class="main-area">
       <div class="toolbar">
         <button class="tool-btn mobile-menu-btn" id="openSidebarBtn" title="Mở danh sách trang">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
 
-        <!-- Font viết tay tiếng Việt -->
         <div class="tool-group">
           <span class="tool-label">Font</span>
           <select class="tool-select" id="fontSelect" title="Chọn font chữ viết tay tiếng Việt">
@@ -1242,14 +1473,12 @@
           <button class="tool-btn" id="btnApplyFontSelection" title="Áp dụng font cho đoạn đang bôi đen">Vùng chọn</button>
         </div>
 
-        <!-- Định dạng cơ bản -->
         <div class="tool-group">
           <button class="tool-btn" data-cmd="bold" title="In đậm (Ctrl+B)"><b>B</b></button>
           <button class="tool-btn" data-cmd="italic" title="In nghiêng (Ctrl+I)"><i>I</i></button>
           <button class="tool-btn" data-cmd="insertUnorderedList" title="Danh sách gạch đầu dòng">• List</button>
         </div>
 
-        <!-- Highlight 4 màu -->
         <div class="tool-group">
           <span class="tool-label">Highlight</span>
           <button class="swatch-btn" style="background:#facc15" data-hl="hl-yellow" title="Highlight Vàng"></button>
@@ -1258,7 +1487,6 @@
           <button class="swatch-btn" style="background:#f472b6" data-hl="hl-pink" title="Highlight Hồng"></button>
         </div>
 
-        <!-- Gạch chân đường sóng -->
         <div class="tool-group">
           <span class="tool-label">Sóng</span>
           <button class="wavy-btn" data-wavy="wavy-yellow" title="Gạch chân sóng vàng"><span class="wavy-sample-yellow">abc</span></button>
@@ -1267,17 +1495,19 @@
           <button class="wavy-btn" data-wavy="wavy-green" title="Gạch chân sóng lá"><span class="wavy-sample-green">abc</span></button>
         </div>
 
-        <!-- Gán nghĩa tiếng Việt & Xóa định dạng -->
         <div class="tool-group">
           <button class="tool-btn active" id="btnAddMeaning" title="Bôi đen từ/cụm từ rồi bấm để gán nghĩa tiếng Việt">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span>Gán nghĩa VN</span>
           </button>
+          <button class="tool-btn btn-flashcard-mode" id="btnOpenFlashcards" title="Ôn tập Flashcard từ các từ vựng đã gán nghĩa trong trang">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M6 20h14a2 2 0 0 0 2-2V8"/></svg>
+            <span>Flashcard</span>
+          </button>
           <button class="tool-btn" id="btnClearMark" title="Gỡ highlight / gạch chân sóng vùng đang chọn">Gỡ dấu</button>
         </div>
       </div>
 
-      <!-- Thanh điều khiển giãn cách dòng -->
       <div class="spacing-bar">
         <span class="tool-label">Giãn dòng</span>
         <button class="preset-pill" data-lh="1.35">1.35x Gọn</button>
@@ -1294,7 +1524,6 @@
         <button class="tool-btn" id="btnResetBlockLh" title="Đưa đoạn đang chọn về giãn cách chung của trang">Reset đoạn</button>
       </div>
 
-      <!-- Trang sổ tay -->
       <div class="workspace-scroll">
         <article class="notebook-sheet">
           <header class="sheet-header">
@@ -1314,7 +1543,6 @@
     </main>
   </div>
 
-  <!-- Thẻ nổi xem nghĩa tiếng Việt khi nhấn vào từ -->
   <div class="meaning-popover" id="meaningPopover">
     <div class="popover-head">
       <div>
@@ -1333,7 +1561,36 @@
     </div>
   </div>
 
-  <!-- Modal Gán / Sửa nghĩa tiếng Việt -->
+  <div class="modal-backdrop" id="flashcardModal">
+    <div class="modal-card flashcard-modal-card">
+      <div class="modal-title">
+        <span>Flashcard Từ Vựng Trang Này</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button class="btn-subtle" id="btnFcShuffle" title="Trộn thứ tự thẻ">Trộn thẻ</button>
+          <button class="btn-subtle" id="btnFcResetProgress" title="Đưa tất cả thẻ về trạng thái cần ôn">Đặt lại</button>
+          <button class="icon-mini-btn" id="btnCloseFlashcardModal" title="Đóng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="fc-top-bar">
+        <div class="fc-stats">
+          <span class="fc-pill" id="fcProgressCounter">0 / 0</span>
+          <span class="fc-pill review" id="fcReviewCount">Cần ôn: 0</span>
+          <span class="fc-pill mastered" id="fcMasteredCount">Đã thuộc: 0</span>
+        </div>
+        <div class="fc-filter-row">
+          <button class="fc-filter-btn active" data-fc-filter="all">Tất cả</button>
+          <button class="fc-filter-btn" data-fc-filter="review">Cần ôn</button>
+          <button class="fc-filter-btn" data-fc-filter="mastered">Đã thuộc</button>
+        </div>
+      </div>
+
+      <div id="fcContentArea"></div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="vocabModal">
     <div class="modal-card">
       <div class="modal-title">
@@ -1365,7 +1622,6 @@
     </div>
   </div>
 
-  <!-- Modal Kết nối Supabase Database -->
   <div class="modal-backdrop" id="supabaseModal">
     <div class="modal-card">
       <div class="modal-title">
@@ -1375,7 +1631,7 @@
         </button>
       </div>
       <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:12px;">
-        Toàn bộ trang ghi chú sẽ được đọc và ghi trực tiếp vào bảng PostgreSQL trên Supabase (không lưu ghi chú vào <code>localStorage</code>).
+        Toàn bộ trang ghi chú và tiến độ flashcard sẽ đồng bộ qua Supabase PostgreSQL (kèm cache cục bộ dự phòng).
       </p>
 
       <div class="form-group">
@@ -1391,6 +1647,18 @@
 );
 alter table public.english_notebook_pages enable row level security;
 create policy "Allow anon access" on public.english_notebook_pages
+  for all to anon, authenticated using (true) with check (true);
+
+create table if not exists public.flashcard_progress (
+  card_id text primary key,
+  profile text not null default 'personal',
+  page_id text not null,
+  status text not null default 'review',
+  review_count int not null default 0,
+  updated_at timestamptz not null default now()
+);
+alter table public.flashcard_progress enable row level security;
+create policy "Allow anon access flashcard" on public.flashcard_progress
   for all to anon, authenticated using (true) with check (true);</div>
         <button class="btn-subtle" id="btnCopySql" style="width:100%;">Sao chép câu lệnh SQL</button>
       </div>
@@ -1418,10 +1686,6 @@ create policy "Allow anon access" on public.english_notebook_pages
   <div class="toast" id="toast"></div>
 
   <script>
-    // ==========================================
-    // 1. CẤU HÌNH SUPABASE & DỮ LIỆU MẪU B1
-    // ==========================================
-    // Bạn có thể điền sẵn URL và Anon Key mặc định tại đây nếu tự host riêng:
     const DEFAULT_SUPABASE = {
       url: '',
       anonKey: '',
@@ -1429,6 +1693,8 @@ create policy "Allow anon access" on public.english_notebook_pages
     };
 
     const CFG_KEY = 'en_notebook_supabase_cfg_v1';
+    const FC_PROGRESS_KEY = 'en_notebook_flashcard_progress_v1';
+    const FC_TABLE = 'flashcard_progress';
 
     const SAMPLE_PAGES_PERSONAL = [
       {
@@ -1476,7 +1742,12 @@ create policy "Allow anon access" on public.english_notebook_pages
     let activeVocabSpan = null;
     let deferredInstallPrompt = null;
 
-    // Elements
+    let fcCards = [];
+    let fcFilter = 'all';
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcCloudSyncAvailable = true;
+
     const pageListEl = document.getElementById('pageList');
     const searchInputEl = document.getElementById('searchInput');
     const pageTitleInputEl = document.getElementById('pageTitleInput');
@@ -1489,6 +1760,12 @@ create policy "Allow anon access" on public.english_notebook_pages
     const dbStatusDotEl = document.getElementById('dbStatusDot');
     const dbStatusLabelEl = document.getElementById('dbStatusLabel');
     const toastEl = document.getElementById('toast');
+
+    const flashcardModal = document.getElementById('flashcardModal');
+    const fcContentArea = document.getElementById('fcContentArea');
+    const fcProgressCounter = document.getElementById('fcProgressCounter');
+    const fcReviewCount = document.getElementById('fcReviewCount');
+    const fcMasteredCount = document.getElementById('fcMasteredCount');
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -1535,9 +1812,11 @@ create policy "Allow anon access" on public.english_notebook_pages
       return `${cfg.url}/rest/v1/${cfg.table}${query ? '?' + query : ''}`;
     }
 
-    // ==========================================
-    // 2. CRUD TRỰC TIẾP VỚI SUPABASE POSTGRESQL
-    // ==========================================
+    function fcEndpoint(query = '') {
+      const cfg = getSupabaseCfg();
+      return `${cfg.url}/rest/v1/${FC_TABLE}${query ? '?' + query : ''}`;
+    }
+
     async function fetchPagesFromSupabase(profile) {
       currentProfile = profile;
       updateProfileUI();
@@ -1567,7 +1846,6 @@ create policy "Allow anon access" on public.english_notebook_pages
         setDbStatus('connected', `Supabase • ${pages.length} trang`);
 
         if (pages.length === 0) {
-          // Tự động tạo trang đầu tiên trên Supabase cho profile này
           await createNewPage(true);
           return;
         }
@@ -1616,7 +1894,7 @@ create policy "Allow anon access" on public.english_notebook_pages
           if (idx >= 0) pages[idx] = updatedRows[0];
         }
 
-        const label = currentProfile === 'personal' ? 'Cá nhân (Huynh Phuc Hau)' : 'Khách (Tách biệt)';
+        const label = currentProfile === 'personal' ? 'Cá nhân' : 'Khách';
         setDbStatus('connected', `Supabase • ${pages.length} trang`);
         pageStatusTextEl.textContent = `Supabase (${label}) • Đã lưu lúc ${new Date().toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit', second:'2-digit'})}`;
         return true;
@@ -1644,9 +1922,6 @@ create policy "Allow anon access" on public.english_notebook_pages
       }
     }
 
-    // ==========================================
-    // 3. QUẢN LÝ TRANG & GIAO DIỆN
-    // ==========================================
     function updateProfileUI() {
       document.getElementById('btnProfilePersonal').classList.toggle('active', currentProfile === 'personal');
       document.getElementById('btnProfileGuest').classList.toggle('active', currentProfile === 'guest');
@@ -1729,7 +2004,7 @@ create policy "Allow anon access" on public.english_notebook_pages
       applyPageLineHeight(lh, false);
       hidePopover();
 
-      const label = currentProfile === 'personal' ? 'Cá nhân (Huynh Phuc Hau)' : 'Khách (Tách biệt)';
+      const label = currentProfile === 'personal' ? 'Cá nhân' : 'Khách';
       pageStatusTextEl.textContent = `Supabase (${label}) • Đã đồng bộ`;
     }
 
@@ -1806,9 +2081,6 @@ create policy "Allow anon access" on public.english_notebook_pages
       showToast('Đã xóa trang khỏi Supabase');
     }
 
-    // ==========================================
-    // 4. GIÃN CÁCH DÒNG (TOÀN TRANG & TỪNG ĐOẠN)
-    // ==========================================
     function applyPageLineHeight(val, shouldSave = true) {
       const clamped = Math.min(3.0, Math.max(1.2, Number(val) || 1.95));
       const fixed = Number(clamped.toFixed(2));
@@ -1869,9 +2141,6 @@ create policy "Allow anon access" on public.english_notebook_pages
       showToast('Đã đưa đoạn về giãn dòng chung của trang');
     });
 
-    // ==========================================
-    // 5. HIGHLIGHT, GẠCH CHÂN SÓNG, FONT & GÁN NGHĨA
-    // ==========================================
     function saveSelectionRange() {
       const sel = window.getSelection();
       if (sel && sel.rangeCount > 0) {
@@ -1976,7 +2245,6 @@ create policy "Allow anon access" on public.english_notebook_pages
       showToast('Đặt con trỏ vào chữ đã highlight/gạch sóng để gỡ');
     });
 
-    // Gán nghĩa & Popover
     const vocabModal = document.getElementById('vocabModal');
     const vocabWordInput = document.getElementById('vocabWordInput');
     const vocabPosInput = document.getElementById('vocabPosInput');
@@ -2119,8 +2387,373 @@ create policy "Allow anon access" on public.english_notebook_pages
     });
 
     // ==========================================
-    // 6. MODAL CẤU HÌNH SUPABASE, JSON & PDF
+    // 5B. CHỨC NĂNG FLASHCARD TỪ VỰNG (ĐỒNG BỘ SUPABASE)
     // ==========================================
+    function loadFlashcardProgressMap() {
+      try {
+        return JSON.parse(localStorage.getItem(FC_PROGRESS_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveFlashcardProgressMap(map) {
+      try {
+        localStorage.setItem(FC_PROGRESS_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    async function fetchFlashcardProgressFromSupabase(profile, pageId) {
+      if (!isSupabaseConfigured() || !fcCloudSyncAvailable) return null;
+      try {
+        const q = `profile=eq.${encodeURIComponent(profile)}&page_id=eq.${encodeURIComponent(pageId)}`;
+        const res = await fetch(fcEndpoint(q), { headers: sbHeaders() });
+        if (!res.ok) {
+          if (res.status === 404) {
+            fcCloudSyncAvailable = false;
+          }
+          return null;
+        }
+        const rows = await res.json();
+        if (!Array.isArray(rows)) return null;
+        const map = {};
+        rows.forEach(r => {
+          if (r && r.card_id) {
+            map[r.card_id] = {
+              status: r.status || 'review',
+              review_count: Number(r.review_count || 0)
+            };
+          }
+        });
+        return map;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function upsertFlashcardProgressToSupabase(card, reviewCount = 1) {
+      if (!isSupabaseConfigured() || !fcCloudSyncAvailable) return false;
+      const page = getActivePage();
+      try {
+        const payload = {
+          card_id: card.id,
+          profile: currentProfile,
+          page_id: page ? page.id : 'default',
+          status: card.status || 'review',
+          review_count: reviewCount,
+          updated_at: new Date().toISOString()
+        };
+        const res = await fetch(fcEndpoint('on_conflict=card_id'), {
+          method: 'POST',
+          headers: sbHeaders({
+            'Prefer': 'resolution=merge-duplicates,return=representation'
+          }),
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          if (res.status === 404) fcCloudSyncAvailable = false;
+          return false;
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function resetFlashcardProgressOnSupabaseForPage(pageId) {
+      if (!isSupabaseConfigured() || !fcCloudSyncAvailable) return false;
+      try {
+        const q = `profile=eq.${encodeURIComponent(currentProfile)}&page_id=eq.${encodeURIComponent(pageId)}`;
+        const res = await fetch(fcEndpoint(q), {
+          method: 'DELETE',
+          headers: sbHeaders()
+        });
+        if (!res.ok) {
+          if (res.status === 404) fcCloudSyncAvailable = false;
+          return false;
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function extractContextSentence(span) {
+      const block = span.closest('p, li, blockquote, div');
+      if (!block) return '';
+      const clone = block.cloneNode(true);
+      return clone.textContent.replace(/\s+/g, ' ').trim();
+    }
+
+    async function buildFlashcardsFromCurrentPage() {
+      const page = getActivePage();
+      const pageId = page ? page.id : 'default';
+      const pageKey = `${currentProfile}:${pageId}`;
+      const localMap = loadFlashcardProgressMap();
+      const cloudMap = await fetchFlashcardProgressFromSupabase(currentProfile, pageId);
+
+      if (cloudMap) {
+        Object.entries(cloudMap).forEach(([k, v]) => {
+          localMap[k] = v.status;
+        });
+        saveFlashcardProgressMap(localMap);
+      }
+
+      const spans = Array.from(editorEl.querySelectorAll('.vocab-term'));
+      const seen = new Map();
+      spans.forEach((span, idx) => {
+        const word = (span.getAttribute('data-word') || span.textContent || '').trim();
+        const meaning = (span.getAttribute('data-meaning') || '').trim();
+        if (!word || !meaning) return;
+
+        const pos = (span.getAttribute('data-pos') || '').trim();
+        const note = (span.getAttribute('data-note') || '').trim();
+        const context = extractContextSentence(span);
+        const cardId = `${pageKey}::${word.toLowerCase()}::${meaning.toLowerCase()}`;
+
+        const cloudEntry = cloudMap ? cloudMap[cardId] : null;
+        const resolvedStatus = cloudEntry ? cloudEntry.status : (localMap[cardId] || 'review');
+        const resolvedCount = cloudEntry ? cloudEntry.review_count : 0;
+
+        if (!seen.has(cardId)) {
+          seen.set(cardId, {
+            id: cardId,
+            order: idx,
+            word,
+            pos,
+            meaning,
+            note,
+            context: context !== word ? context : '',
+            status: resolvedStatus,
+            reviewCount: resolvedCount
+          });
+        }
+      });
+
+      fcCards = Array.from(seen.values());
+      fcIndex = 0;
+      fcFlipped = false;
+    }
+
+    function getFilteredFlashcards() {
+      if (fcFilter === 'mastered') return fcCards.filter(c => c.status === 'mastered');
+      if (fcFilter === 'review') return fcCards.filter(c => c.status !== 'mastered');
+      return fcCards;
+    }
+
+    function speakEnglishWord(word) {
+      if (!('speechSynthesis' in window) || !word) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(word);
+      utter.lang = 'en-US';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderFlashcardModal() {
+      const total = fcCards.length;
+      const mastered = fcCards.filter(c => c.status === 'mastered').length;
+      const review = total - mastered;
+
+      fcReviewCount.textContent = `Cần ôn: ${review}`;
+      fcMasteredCount.textContent = `Đã thuộc: ${mastered}`;
+
+      const list = getFilteredFlashcards();
+      if (list.length === 0) {
+        fcProgressCounter.textContent = `0 / 0`;
+        const emptyMsg = total === 0
+          ? 'Trang hiện tại chưa có từ vựng nào được gán nghĩa tiếng Việt. Hãy bôi đen từ trong bài rồi bấm <b>Gán nghĩa VN</b>.'
+          : 'Không có thẻ nào trong bộ lọc này. Hãy chuyển sang tab <b>Tất cả</b> hoặc <b>Đặt lại</b> trạng thái.';
+        fcContentArea.innerHTML = `<div class="fc-empty-state">${emptyMsg}</div>`;
+        return;
+      }
+
+      if (fcIndex >= list.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = list.length - 1;
+
+      const card = list[fcIndex];
+      fcProgressCounter.textContent = `Thẻ ${fcIndex + 1} / ${list.length}`;
+
+      fcContentArea.innerHTML = `
+        <div class="fc-stage">
+          <div class="fc-card ${fcFlipped ? 'flipped' : ''}" id="fcFlipCard" title="Nhấn để lật thẻ">
+            <div class="fc-face fc-face-front">
+              <div class="fc-face-label">
+                <span>Mặt trước • Tiếng Anh</span>
+                <span class="fc-pill ${card.status === 'mastered' ? 'mastered' : 'review'}">${card.status === 'mastered' ? 'Đã thuộc' : 'Cần ôn'}</span>
+              </div>
+              <div class="fc-word-main">
+                <div class="fc-word-en">${escapeHtml(card.word)}</div>
+                ${card.pos ? `<span class="fc-pos">${escapeHtml(card.pos)}</span>` : ''}
+              </div>
+              <div class="fc-hint-footer">Nhấn vào thẻ hoặc phím Space để xem nghĩa tiếng Việt</div>
+            </div>
+
+            <div class="fc-face fc-face-back">
+              <div class="fc-face-label">
+                <span>Mặt sau • Nghĩa tiếng Việt</span>
+                <span>${escapeHtml(card.word)}</span>
+              </div>
+              <div style="margin: 12px 0;">
+                <div class="fc-meaning-vi">${escapeHtml(card.meaning)}</div>
+                ${card.context ? `<div class="fc-context-box">${escapeHtml(card.context)}</div>` : ''}
+                ${card.note ? `<div class="fc-note-box">💡 ${escapeHtml(card.note)}</div>` : ''}
+              </div>
+              <div class="fc-hint-footer">Đánh dấu mức độ nhớ bên dưới để tiếp tục</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-actions-grid">
+          <button class="fc-rate-btn again" id="btnFcMarkReview">Cần ôn lại</button>
+          <button class="fc-rate-btn flip" id="btnFcToggleFlip">${fcFlipped ? 'Xem mặt trước' : 'Lật thẻ'}</button>
+          <button class="fc-rate-btn know" id="btnFcMarkMastered">Đã thuộc</button>
+        </div>
+
+        <div class="fc-nav-row">
+          <button class="btn-subtle" id="btnFcSpeak" title="Nghe phát âm tiếng Anh">🔊 Phát âm</button>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-subtle" id="btnFcPrev">← Trước</button>
+            <button class="btn-subtle" id="btnFcNext">Sau →</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('fcFlipCard').addEventListener('click', () => {
+        fcFlipped = !fcFlipped;
+        renderFlashcardModal();
+      });
+
+      document.getElementById('btnFcToggleFlip').addEventListener('click', () => {
+        fcFlipped = !fcFlipped;
+        renderFlashcardModal();
+      });
+
+      document.getElementById('btnFcMarkReview').addEventListener('click', () => {
+        setCardStatus(card.id, 'review');
+      });
+
+      document.getElementById('btnFcMarkMastered').addEventListener('click', () => {
+        setCardStatus(card.id, 'mastered');
+      });
+
+      document.getElementById('btnFcSpeak').addEventListener('click', () => {
+        speakEnglishWord(card.word);
+      });
+
+      document.getElementById('btnFcPrev').addEventListener('click', () => {
+        fcFlipped = false;
+        fcIndex = (fcIndex - 1 + list.length) % list.length;
+        renderFlashcardModal();
+      });
+
+      document.getElementById('btnFcNext').addEventListener('click', () => {
+        fcFlipped = false;
+        fcIndex = (fcIndex + 1) % list.length;
+        renderFlashcardModal();
+      });
+    }
+
+    async function setCardStatus(cardId, status) {
+      const target = fcCards.find(c => c.id === cardId);
+      if (!target) return;
+      target.status = status;
+      target.reviewCount = Number(target.reviewCount || 0) + 1;
+
+      const progressMap = loadFlashcardProgressMap();
+      progressMap[cardId] = status;
+      saveFlashcardProgressMap(progressMap);
+
+      fcFlipped = false;
+      const filteredAfter = getFilteredFlashcards();
+      if (fcIndex >= filteredAfter.length) fcIndex = 0;
+      renderFlashcardModal();
+
+      const synced = await upsertFlashcardProgressToSupabase(target, target.reviewCount);
+      if (synced) {
+        showToast(status === 'mastered' ? 'Đã lưu: Đã thuộc (Supabase)' : 'Đã lưu: Cần ôn lại (Supabase)');
+      }
+    }
+
+    document.getElementById('btnOpenFlashcards').addEventListener('click', async () => {
+      hidePopover();
+      fcCloudSyncAvailable = true;
+      fcFilter = 'all';
+      document.querySelectorAll('[data-fc-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.fcFilter === 'all');
+      });
+      fcContentArea.innerHTML = '<div class="fc-empty-state">Đang tải tiến độ flashcard từ Supabase...</div>';
+      flashcardModal.classList.add('visible');
+      await buildFlashcardsFromCurrentPage();
+      renderFlashcardModal();
+    });
+
+    document.getElementById('btnCloseFlashcardModal').addEventListener('click', () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      flashcardModal.classList.remove('visible');
+    });
+
+    document.querySelectorAll('[data-fc-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fcFilter = btn.dataset.fcFilter;
+        fcIndex = 0;
+        fcFlipped = false;
+        document.querySelectorAll('[data-fc-filter]').forEach(b => {
+          b.classList.toggle('active', b.dataset.fcFilter === fcFilter);
+        });
+        renderFlashcardModal();
+      });
+    });
+
+    document.getElementById('btnFcShuffle').addEventListener('click', () => {
+      for (let i = fcCards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcCards[i], fcCards[j]] = [fcCards[j], fcCards[i]];
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcardModal();
+      showToast('Đã trộn thứ tự flashcard');
+    });
+
+    document.getElementById('btnFcResetProgress').addEventListener('click', async () => {
+      const page = getActivePage();
+      const progressMap = loadFlashcardProgressMap();
+      fcCards.forEach(c => {
+        c.status = 'review';
+        c.reviewCount = 0;
+        delete progressMap[c.id];
+      });
+      saveFlashcardProgressMap(progressMap);
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcardModal();
+      if (page) await resetFlashcardProgressOnSupabaseForPage(page.id);
+      showToast('Đã đặt lại tất cả thẻ về Cần ôn & đồng bộ Supabase');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!flashcardModal.classList.contains('visible')) return;
+      const list = getFilteredFlashcards();
+      if (!list.length) return;
+      if (e.code === 'Space' || e.key === 'Enter') {
+        if (document.activeElement && ['BUTTON'].includes(document.activeElement.tagName)) return;
+        e.preventDefault();
+        fcFlipped = !fcFlipped;
+        renderFlashcardModal();
+      } else if (e.key === 'ArrowRight') {
+        fcFlipped = false;
+        fcIndex = (fcIndex + 1) % list.length;
+        renderFlashcardModal();
+      } else if (e.key === 'ArrowLeft') {
+        fcFlipped = false;
+        fcIndex = (fcIndex - 1 + list.length) % list.length;
+        renderFlashcardModal();
+      } else if (e.key === 'Escape') {
+        flashcardModal.classList.remove('visible');
+      }
+    });
+
     const supabaseModal = document.getElementById('supabaseModal');
     const sbUrlInput = document.getElementById('sbUrlInput');
     const sbKeyInput = document.getElementById('sbKeyInput');
@@ -2187,7 +2820,6 @@ create policy "Allow anon access" on public.english_notebook_pages
       showToast('Đã đồng bộ lại từ Supabase');
     });
 
-    // Export / Import JSON
     document.getElementById('btnExportJson').addEventListener('click', async () => {
       await syncCurrentPageToDB();
       const blob = new Blob([JSON.stringify(pages, null, 2)], { type: 'application/json' });
@@ -2234,7 +2866,6 @@ create policy "Allow anon access" on public.english_notebook_pages
       fileImportInput.value = '';
     });
 
-    // Export PDF
     document.getElementById('chkPrintMeanings').addEventListener('change', (e) => {
       document.body.classList.toggle('print-with-meanings', e.target.checked);
     });
@@ -2249,9 +2880,6 @@ create policy "Allow anon access" on public.english_notebook_pages
       window.print();
     });
 
-    // ==========================================
-    // 7. SỰ KIỆN CHUNG & PWA
-    // ==========================================
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -2305,7 +2933,6 @@ create policy "Allow anon access" on public.english_notebook_pages
       document.getElementById('sidebar').classList.remove('open');
     });
 
-    // PWA Install Prompt
     const btnInstallPwa = document.getElementById('btnInstallPwa');
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -2327,7 +2954,6 @@ create policy "Allow anon access" on public.english_notebook_pages
       });
     }
 
-    // Khởi tạo từ Supabase
     fetchPagesFromSupabase('personal');
   </script>
 </body>
